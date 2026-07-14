@@ -1,0 +1,185 @@
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+
+const galleryItems = [
+  {
+    img: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80",
+    title: "Indoor — Modern Minimalis",
+    desc: "Ruangan luas ber-AC, WiFi kencang, colokan di setiap sudut",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80",
+    title: "Outdoor — Natural Vibes",
+    desc: "Pepohonan rindang, udara segar, suasana santai",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1517502884422-41eaead166d4?w=800&q=80",
+    title: "Meeting Room",
+    desc: "Private, AC, proyektor, kapasitas 10 orang",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80",
+    title: "Specialty Coffee",
+    desc: "Kopi dari biji pilihan, diseduh oleh barista berpengalaman",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=800&q=80",
+    title: "Signature Beverages",
+    desc: "Lychee Tea, Caramel Frappuccino, dan minuman spesial lainnya",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+    title: "Dinner Experience",
+    desc: "Romantis, elegant, cocok untuk date night spesial",
+  },
+];
+
+function GalleryRow({ item, index }) {
+  const isFotoKiri = index % 2 === 0;
+
+  return (
+    <div className="grid grid-cols-[1fr_auto_1fr] gap-4 md:gap-8 items-center">
+      <motion.div
+        initial={{ opacity: 0, x: isFotoKiri ? -40 : 40 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: "-15% 0px" }}
+        transition={{
+          duration: 0.8,
+          delay: index * 0.12,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className={isFotoKiri ? "" : ""}
+      >
+        {isFotoKiri ? (
+          <motion.img
+            src={item.img}
+            alt={item.title}
+            initial={{ scale: 0.92 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full aspect-[4/3] object-cover transition-all duration-400 ease-out hover:scale-[1.03] hover:ring-1 hover:ring-brass/50"
+          />
+        ) : (
+          <div className="py-4 md:py-8 text-right">
+            <motion.h4
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.12 + 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-lg md:text-xl lg:text-[24px] leading-[1.2] text-charcoal mb-2"
+            >
+              {item.title}
+            </motion.h4>
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.12 + 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="font-body text-xs md:text-sm text-muted"
+            >
+              {item.desc}
+            </motion.p>
+          </div>
+        )}
+      </motion.div>
+
+      <motion.div
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: "-15% 0px" }}
+        transition={{
+          type: "spring",
+          stiffness: 250,
+          damping: 18,
+          delay: index * 0.12 + 0.1,
+        }}
+        className="relative z-10 w-3 h-3 bg-brass rounded-full flex-shrink-0"
+      />
+
+      <motion.div
+        initial={{ opacity: 0, x: isFotoKiri ? 40 : -40 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: "-15% 0px" }}
+        transition={{
+          duration: 0.8,
+          delay: index * 0.12,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+      >
+        {!isFotoKiri ? (
+          <motion.img
+            src={item.img}
+            alt={item.title}
+            initial={{ scale: 0.92 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full aspect-[4/3] object-cover transition-all duration-400 ease-out hover:scale-[1.03] hover:ring-1 hover:ring-brass/50"
+          />
+        ) : (
+          <div className="py-4 md:py-8 text-left">
+            <motion.h4
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.12 + 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-lg md:text-xl lg:text-[24px] leading-[1.2] text-charcoal mb-2"
+            >
+              {item.title}
+            </motion.h4>
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.12 + 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="font-body text-xs md:text-sm text-muted"
+            >
+              {item.desc}
+            </motion.p>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+export default function Gallery() {
+  const sectionRef = useRef(null);
+  const headingRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const lineScaleY = useTransform(scrollYProgress, [0.15, 0.95], [0, 1]);
+
+  return (
+    <section id="gallery" ref={sectionRef} className="relative bg-off-white py-24 lg:py-32 px-4 md:px-6 lg:px-8 overflow-hidden">
+      <motion.h2
+        ref={headingRef}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-10% 0px" }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="font-display text-[28px] md:text-[40px] leading-[1.1] text-charcoal text-center mb-16 md:mb-20"
+      >
+        Suasana
+      </motion.h2>
+
+      <div className="mx-auto max-w-5xl relative">
+        <motion.div
+          style={{ scaleY: lineScaleY, originY: 0 }}
+          className="absolute top-0 bottom-0 left-1/2 w-[1px] bg-brass/50 -translate-x-1/2"
+        />
+
+        <div className="space-y-12 md:space-y-16">
+          {galleryItems.map((item, i) => (
+            <GalleryRow key={i} item={item} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
